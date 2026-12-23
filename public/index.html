@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OnemoreAgentStudio · AI-Native 一人公司液态玻璃运转台</title>
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="stylesheet" href="/styles.css?v=1.0.0" />
+  <link rel="stylesheet" href="/command.css?v=1.0.0" />
+</head>
+<body>
+  <div class="ambient-canvas" aria-hidden="true"></div>
+
+  <div class="app-shell" id="appShell">
+    <header class="topbar">
+      <div class="top-left">
+        <div class="brand">
+          <b id="brandName">OnemoreAgentStudio</b>
+          <span id="brandSub">AI-Native 一人公司运转台</span>
+        </div>
+        <nav class="seg" role="tablist" aria-label="主视图切换" id="viewTabs">
+          <button role="tab" data-view="topology" aria-selected="true" type="button" title="快捷键 1">神经拓扑</button>
+          <button role="tab" data-view="growth" aria-selected="false" type="button" title="快捷键 2">数据增长</button>
+          <button role="tab" data-view="kanban" aria-selected="false" type="button" title="快捷键 3">任务看板</button>
+        </nav>
+        <span class="sse-indicator" id="sseIndicator" title="本地 SSE 实时同步通道状态">
+          <i class="sse-dot"></i>
+          <span id="sseStatusText">实时同步</span>
+        </span>
+      </div>
+
+      <div class="top-right">
+        <span class="clock num" id="clockText">--:--</span>
+        <button class="mask-toggle" id="btnMaskTop" type="button" aria-pressed="false" title="录屏或演示时一键脱敏数字、路径与会话名称">
+          <span id="maskTopLabel">演示脱敏</span>
+          <span class="switch-pill" aria-hidden="true"></span>
+        </button>
+        <button class="btn-icon" id="btnThemeTop" type="button" aria-label="切换浅色或深色液态玻璃主题" title="切换深浅液态玻璃主题">
+          <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+        </button>
+        <button class="decide-entry" id="btnDecideTop" type="button" title="打开全站唯一待创始人拍板队列">
+          <span>等你拍板</span>
+          <span class="decide-cnt num" id="topDecideCount">0</span>
+        </button>
+        <button class="btn-primary" id="btnNewTask" type="button" title="新建任务（快捷键 N）">新建任务</button>
+        <button class="btn-icon" id="btnMore" type="button" aria-label="更多操作" aria-expanded="false">⋯</button>
+
+        <div class="more-menu hidden" id="moreMenu" role="menu">
+          <button class="menu-item" id="miPatrol" type="button">
+            <span>触发 CEO 即时巡视</span>
+            <span class="sub">0 Token</span>
+          </button>
+          <button class="menu-item" id="miBrief" type="button">
+            <span>刷新 CEO 数据简报</span>
+            <span class="sub">简报</span>
+          </button>
+          <button class="menu-item" id="miExportMd" type="button">
+            <span>导出 Markdown 快照</span>
+            <span class="sub">本地文档</span>
+          </button>
+          <div class="menu-sep"></div>
+          <button class="menu-item" id="miHosts" type="button">
+            <span>多宿主 MCP 接入指南</span>
+            <span class="sub">5 端适配</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <section id="view-topology" aria-label="神经拓扑总览"></section>
+    <section id="view-growth" class="hidden" aria-label="数据增长"></section>
+
+    <section id="view-kanban" class="hidden" aria-label="任务看板">
+      <div class="kb">
+        <aside class="side" id="kbSide" aria-label="部门项目导航"></aside>
+        <div class="kb-main">
+          <div class="kb-tools">
+            <div class="kb-tools-left">
+              <h1 style="font-size:26px;margin:0;">任务看板</h1>
+              <div class="seg" id="focusSeg" role="tablist" aria-label="跨列焦点视角">
+                <button aria-selected="true" data-focus="all" type="button">全部</button>
+                <button aria-selected="false" data-focus="waiting" type="button">等我收口<span class="b-red num" id="fcWaiting">0</span></button>
+                <button aria-selected="false" data-focus="due" type="button">今日到期<span class="b-red num" id="fcDue">0</span></button>
+                <button aria-selected="false" data-focus="live" type="button">AI 推进中<span class="b-cy num" id="fcLive">0</span></button>
+              </div>
+              <select class="kb-prio-select" id="kbPrioFilter" aria-label="优先级筛选">
+                <option value="">全部优先级</option>
+                <option value="P0">仅看 P0</option>
+                <option value="P1">仅看 P1</option>
+                <option value="P2">仅看 P2</option>
+              </select>
+            </div>
+            <div class="kb-tools-right">
+              <div class="seg" id="emptyColSeg" title="切换零任务「待办」列的展示方式">
+                <button aria-selected="true" data-mode="rail" type="button">待办空列收窄</button>
+                <button aria-selected="false" data-mode="expanded" type="button">展开全部列</button>
+              </div>
+              <input class="search" id="kbSearch" type="search" placeholder="搜索 T-编号、标题、项目或会话名 ( / )" autocomplete="off" />
+              <button class="btn-ghost" id="btnNewProject" type="button">+ 新建项目</button>
+            </div>
+          </div>
+          <div class="cols rail-collapsed" id="kbCols"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="scrim" id="scrim"></div>
+
+  <aside class="sheet" id="decideSheet" aria-label="等你拍板队列">
+    <div class="sheet-head">
+      <div>
+        <h3 id="decideSheetTitle">等你拍板</h3>
+        <div class="sub" style="margin-top:4px;">CEO 已整理推荐 A / 备选 B，拍板后自动入队并同步多端宿主</div>
+      </div>
+      <button class="close-x" data-close type="button" aria-label="关闭">✕</button>
+    </div>
+    <div class="sheet-body" id="decideBody"></div>
+  </aside>
+
+  <aside class="sheet" id="taskSheet" aria-label="任务详情">
+    <div class="sheet-head">
+      <div style="min-width:0;">
+        <div class="sub" id="tsMeta">T-000</div>
+        <h3 id="tsTitle" style="margin-top:4px;"></h3>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-shrink:0;">
+        <button class="btn-danger-ghost" id="btnDeleteTask" type="button">删除</button>
+        <button class="close-x" data-close type="button" aria-label="关闭">✕</button>
+      </div>
+    </div>
+    <div class="sheet-body" id="taskBody"></div>
+  </aside>
+
+  <aside class="sheet" id="deptSheet" aria-label="部门详情">
+    <div class="sheet-head">
+      <div>
+        <div class="sub" id="dsMeta">专职部门 Agent</div>
+        <h3 id="dsTitle" style="margin-top:4px;"></h3>
+      </div>
+      <button class="close-x" data-close type="button" aria-label="关闭">✕</button>
+    </div>
+    <div class="sheet-body" id="deptBody"></div>
+  </aside>
+
+  <aside class="sheet" id="formSheet" aria-label="表单抽屉">
+    <div class="sheet-head">
+      <div>
+        <h3 id="fsTitle">新建任务</h3>
+        <div class="sub" id="fsSub" style="margin-top:4px;"></div>
+      </div>
+      <button class="close-x" data-close type="button" aria-label="关闭">✕</button>
+    </div>
+    <div class="sheet-body" id="fsBody"></div>
+  </aside>
+
+  <div class="chart-tip" id="chartTip"></div>
+  <div class="toast" id="toast" aria-live="polite"></div>
+
+  <script type="module" src="/app.js?v=1.0.0"></script>
+</body>
+</html>

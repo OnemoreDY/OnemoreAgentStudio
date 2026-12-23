@@ -1,0 +1,168 @@
+{
+  "brand": {
+    "name": "OnemoreAgentStudio",
+    "shortName": "OAS",
+    "subtitle": "AI-Native 一人公司液态玻璃运转台",
+    "founderName": "Founder",
+    "founderRole": "决策层 · 仅批 P0 红线与方向",
+    "ceoName": "CEO Agent",
+    "ceoModelSummary": "Neon ExtraHigh 主控 · 多端 Agent 协同"
+  },
+  "server": {
+    "host": "127.0.0.1",
+    "port": 18765,
+    "dbPath": "./data/studio.db",
+    "snapshotPath": "./data/board-snapshot.md",
+    "timezone": "Asia/Shanghai",
+    "autoSeedDemo": true
+  },
+  "dispatch": {
+    "autoEnabled": true,
+    "defaultModel": "gemini-4-neon-xhigh",
+    "modelOptions": [
+      { "id": "gemini-4-neon-xhigh", "label": "Neon ExtraHigh（默认）", "short": "Neon ExtraHigh", "group": "Gemini 4 Neon" },
+      { "id": "gemini-4-neon-high", "label": "Neon High", "short": "Neon High", "group": "Gemini 4 Neon" },
+      { "id": "gemini-4-neon-medium", "label": "Neon Medium", "short": "Neon Medium", "group": "Gemini 4 Neon" },
+      { "id": "gemini-4-neon-low", "label": "Neon Low", "short": "Neon Low", "group": "Gemini 4 Neon" },
+      { "id": "gemini-4-carbon-high", "label": "Carbon High", "short": "Carbon High", "group": "Gemini 4 Carbon" },
+      { "id": "gemini-4-carbon-medium", "label": "Carbon Medium", "short": "Carbon Medium", "group": "Gemini 4 Carbon" },
+      { "id": "gemini-4-carbon-low", "label": "Carbon Low", "short": "Carbon Low", "group": "Gemini 4 Carbon" },
+      { "id": "gemini-helium-xhigh", "label": "Helium ExtraHigh", "short": "Helium ExtraHigh", "group": "Gemini Helium" },
+      { "id": "gemini-helium-high", "label": "Helium High", "short": "Helium High", "group": "Gemini Helium" },
+      { "id": "gemini-4-hydrogen-xhigh", "label": "Hydrogen ExtraHigh", "short": "Hydrogen ExtraHigh", "group": "Gemini 4 Hydrogen" },
+      { "id": "gemini-4-hydrogen-high", "label": "Hydrogen High", "short": "Hydrogen High", "group": "Gemini 4 Hydrogen" },
+      { "id": "gemini-pro-orchestrator", "label": "Orchestrator (Neon)", "short": "Orchestrator (Neon)", "group": "Orchestrator 双模型" },
+      { "id": "gemini-4-hydrogen-tiered-high", "label": "Orchestrator (Hydrogen High)", "short": "Orchestrator", "group": "Orchestrator 双模型" },
+      { "id": "gemini-helium-tiered-high", "label": "Orchestrator (Helium High)", "short": "Orchestrator (Helium)", "group": "Orchestrator 双模型" },
+      { "id": "claude-opus-5-5-high", "label": "Claude Opus 5.5 (High)", "short": "Claude Opus 5.5", "group": "Claude（Pro / Ultra）" },
+      { "id": "claude-sonnet-5-5-high", "label": "Claude Sonnet 5.5 (High)", "short": "Claude Sonnet 5.5", "group": "Claude（Pro / Ultra）" },
+      { "id": "flash", "label": "Flash（省额度）", "short": "Flash", "group": "快捷档位" }
+    ],
+    "cliRunners": [
+      {
+        "id": "codex",
+        "label": "OpenAI Codex CLI (codex exec)",
+        "command": "codex",
+        "args": ["exec", "-"],
+        "stdinPrompt": true,
+        "timeoutMs": 600000,
+        "enabled": false,
+        "description": "在 company.config.json 中将 enabled 设为 true 后，点击拍板即可通过 codex exec 在项目目录后台推进"
+      },
+      {
+        "id": "dsh",
+        "label": "DeepSeek Harness (dsh headless)",
+        "command": "dsh",
+        "args": ["headless", "请先完整读取并严格执行拍工任务文件 {{promptFile}} 中的全部要求，完成后汇报精炼结果。"],
+        "stdinPrompt": false,
+        "timeoutMs": 600000,
+        "enabled": false,
+        "description": "在 company.config.json 中将 enabled 设为 true 后，点击拍板即可调用 dsh headless 后台执行并回写看板"
+      },
+      {
+        "id": "claude",
+        "label": "Claude Code CLI (claude -p)",
+        "command": "claude",
+        "args": ["-p"],
+        "stdinPrompt": true,
+        "timeoutMs": 600000,
+        "enabled": false,
+        "description": "在 company.config.json 中将 enabled 设为 true 后，点击拍板即可调用 claude -p 后台执行"
+      }
+    ]
+  },
+  "departments": [
+    {
+      "id": "commerce",
+      "glyph": "商",
+      "name": "商业变现",
+      "scope": "产品定价 · 自动发货 · 客户转化",
+      "modelBadge": "Carbon+Neon",
+      "rule": "涉钱必报",
+      "redline": "改价、退款、真实扣费与对外承诺必报创始人 P0 拍板",
+      "drillTab": "kanban",
+      "keywords": ["变现", "收款", "商业", "订单", "营收", "电商", "commerce", "sales"]
+    },
+    {
+      "id": "growth",
+      "glyph": "增",
+      "name": "内容增长",
+      "scope": "长短视频 · 公众号 · 矩阵流量",
+      "modelBadge": "Carbon+Neon",
+      "rule": "草稿待审",
+      "redline": "公开上线与定时发布必须经创始人确认，严禁自动代发",
+      "drillTab": "growth",
+      "keywords": ["内容", "视频", "图文", "增长", "公众号", "小红书", "抖音", "media", "growth"]
+    },
+    {
+      "id": "product",
+      "glyph": "产",
+      "name": "产品与工程",
+      "scope": "独立应用 · Web/桌面端 · SEO/GEO",
+      "modelBadge": "Neon XHigh",
+      "rule": "测完再发",
+      "redline": "生产发版与数据迁移必须先过自动化测试与隔离验证",
+      "drillTab": "kanban",
+      "keywords": ["产品", "工程", "开发", "应用", "网站", "seo", "geo", "studio", "product", "eng"]
+    },
+    {
+      "id": "creative",
+      "glyph": "创",
+      "name": "创意与实验",
+      "scope": "3D / 游戏 · AI 新工具 · 原型孵化",
+      "modelBadge": "Neon XHigh",
+      "rule": "预算先行",
+      "redline": "大额算力与云端渲染任务执行前须报点数与时长预算",
+      "drillTab": "kanban",
+      "keywords": ["实验", "创意", "原型", "游戏", "3d", "lab", "creative"]
+    },
+    {
+      "id": "knowledge",
+      "glyph": "知",
+      "name": "知识库基建",
+      "scope": "交接文档 · Skill 沉淀 · 看板基建",
+      "modelBadge": "0-Tok/Auto",
+      "rule": "只读预演",
+      "redline": "清理操作仅本地预演，严禁未经确认批量删档或覆写主表",
+      "drillTab": "kanban",
+      "keywords": ["知识库", "基建", "skill", "文档", "运维", "infra", "knowledge", "ops"]
+    },
+    {
+      "id": "intel",
+      "glyph": "情",
+      "name": "情报与日程",
+      "scope": "热点雷达 · 截止提醒 · 三报汇总",
+      "modelBadge": "Multi-Host",
+      "rule": "只报不改",
+      "redline": "只负责预警、日程与三报汇总，不越权改动业务线数据",
+      "drillTab": "brief",
+      "keywords": ["情报", "日程", "简报", "雷达", "intel", "schedule"]
+    }
+  ],
+  "monitoredSites": [
+    {
+      "name": "ControlPlane",
+      "url": "http://127.0.0.1:18765/api/health",
+      "enabled": true
+    },
+    {
+      "name": "YourWebsite",
+      "url": "https://example.com/",
+      "enabled": false
+    }
+  ],
+  "routines": [
+    { "hour": 9.0, "label": "09:00 数据采集与健康检查" },
+    { "hour": 9.25, "label": "09:15 CEO 晨间研判与早报" },
+    { "hour": 15.0, "label": "15:00 午间进度巡视与阻塞分诊" },
+    { "hour": 21.25, "label": "21:15 CEO 晚间复盘与次日排期" },
+    { "hour": 23.33, "label": "23:20 夜间知识库交接文档同步" }
+  ],
+  "hosts": [
+    { "id": "antigravity", "name": "Antigravity", "transport": "stdio + hook", "tier": "full" },
+    { "id": "codex", "name": "Codex", "transport": "stdio", "tier": "standard" },
+    { "id": "deepseek-harness", "name": "DeepSeek Harness", "transport": "stdio / streamable-http", "tier": "advanced" },
+    { "id": "workbuddy", "name": "WorkBuddy", "transport": "stdio / streamable-http", "tier": "standard" },
+    { "id": "doubao", "name": "豆包电脑版", "transport": "stdio + skill", "tier": "guided" }
+  ]
+}

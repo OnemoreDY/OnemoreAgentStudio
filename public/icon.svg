@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1224"/>
+      <stop offset="50%" stop-color="#0E1D3B"/>
+      <stop offset="100%" stop-color="#1A1336"/>
+    </linearGradient>
+    <radialGradient id="orb1" cx="25%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb2" cx="82%" cy="80%" r="55%">
+      <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.25"/>
+    </linearGradient>
+  </defs>
+  <rect x="12" y="12" width="232" height="232" rx="56" fill="url(#bg)"/>
+  <rect x="12" y="12" width="232" height="232" rx="56" fill="url(#orb1)"/>
+  <rect x="12" y="12" width="232" height="232" rx="56" fill="url(#orb2)"/>
+  <rect x="14" y="14" width="228" height="228" rx="54" fill="none" stroke="url(#rim)" stroke-width="4"/>
+
+  <!-- 三列液态玻璃看板块 -->
+  <rect x="44" y="54" width="46" height="148" rx="14" fill="url(#glass)" stroke="rgba(255,255,255,0.34)" stroke-width="2.5"/>
+  <rect x="105" y="54" width="46" height="114" rx="14" fill="url(#glass)" stroke="rgba(56,189,248,0.62)" stroke-width="2.5"/>
+  <rect x="166" y="54" width="46" height="84" rx="14" fill="url(#glass)" stroke="rgba(250,204,21,0.72)" stroke-width="2.5"/>
+
+  <!-- 玻璃内部高光进度胶囊 -->
+  <rect x="54" y="72" width="26" height="10" rx="5" fill="#94A3B8" fill-opacity="0.85"/>
+  <rect x="54" y="94" width="26" height="28" rx="7" fill="#FFFFFF" fill-opacity="0.26"/>
+  <rect x="115" y="72" width="26" height="10" rx="5" fill="#38BDF8"/>
+  <rect x="115" y="94" width="26" height="36" rx="7" fill="#38BDF8" fill-opacity="0.32"/>
+  <rect x="176" y="72" width="26" height="10" rx="5" fill="#FACC15"/>
+  <circle cx="189" cy="108" r="12" fill="#FACC15" fill-opacity="0.9"/>
+</svg>

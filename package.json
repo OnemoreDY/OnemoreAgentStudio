@@ -1,0 +1,47 @@
+{
+  "name": "onemore-agent-studio",
+  "version": "1.1.0",
+  "description": "Zero-dependency liquid-glass AI-Native Solo Company Control Center (HTTP+SSE + Dual-Mode MCP stdio/HTTP + SQLite WAL), built for Antigravity, Codex, DeepSeek Harness, WorkBuddy, and Doubao.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "bin": {
+    "onemore-agent-studio": "./src/cli.mjs",
+    "oas-mcp": "./src/mcp-server.mjs"
+  },
+  "scripts": {
+    "start": "node --no-warnings src/server.mjs",
+    "mcp": "node --no-warnings src/mcp-server.mjs",
+    "cli": "node --no-warnings src/cli.mjs",
+    "setup": "node --no-warnings scripts/setup.mjs",
+    "seed": "node --no-warnings src/cli.mjs seed",
+    "patrol": "node --no-warnings src/cli.mjs patrol",
+    "brief": "node --no-warnings src/cli.mjs brief",
+    "check:privacy": "node --no-warnings scripts/check-privacy.mjs",
+    "test": "node --no-warnings tests/test-all.mjs",
+    "test:hook": "python tests/test-hook.py",
+    "test:all": "node --no-warnings scripts/check-privacy.mjs && node --no-warnings tests/test-all.mjs && python tests/test-hook.py"
+  },
+  "keywords": [
+    "ai-agent",
+    "mcp",
+    "solo-company",
+    "kanban",
+    "antigravity",
+    "codex",
+    "deepseek-harness",
+    "workbuddy",
+    "doubao",
+    "sqlite"
+  ],
+  "homepage": "https://github.com/OnemoreDY/OnemoreAgentStudio",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/OnemoreDY/OnemoreAgentStudio.git"
+  },
+  "bugs": {
+    "url": "https://github.com/OnemoreDY/OnemoreAgentStudio/issues"
+  }
+}

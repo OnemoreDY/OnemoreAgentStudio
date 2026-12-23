@@ -1,0 +1,24 @@
+# Local runtime & SQLite databases
+data/
+runtime/
+*.db
+*.db-shm
+*.db-wal
+*.pid
+*.log
+
+# User-specific overrides (never commit personal paths or secrets)
+company.config.json
+company.config.local.json
+.privacy-local-rules.json
+.env
+.env.*
+
+# OS / Editor artifacts
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+node_modules/
