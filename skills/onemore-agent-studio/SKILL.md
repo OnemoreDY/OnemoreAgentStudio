@@ -16,19 +16,20 @@ description: >-
 
 ## 一、首次安装向导（AI 自动帮用户配好）
 
-当用户说「帮我安装 OnemoreAgentStudio」或「把这套看板配到我的电脑」时，按以下 5 步执行：
+当用户说「帮我安装 OnemoreAgentStudio」或「把这套看板配到我的电脑」时，按以下 6 步执行：
 
-1. **检查 Node.js 版本**：执行 `node -v`，确认版本 `>= 22.5.0`（本系统直接使用 Node 原生 `node:sqlite`，无需执行 `npm install`，零外部依赖）。
-2. **生成用户的个人配置文件**：
+1. **定位或克隆仓库**：先检查当前工作目录是否已包含 `OnemoreAgentStudio`（存在 `src/server.mjs` 与 `company.config.example.json`）。若本机尚未克隆，先向用户确认期望的安装目录，再执行 `git clone https://github.com/OnemoreDY/OnemoreAgentStudio.git` 并进入该目录。
+2. **检查 Node.js 版本**：执行 `node -v`，确认版本 `>= 22.5.0`（本系统直接使用 Node 原生 `node:sqlite`，无需执行 `npm install`，零外部依赖）。
+3. **生成用户的个人配置文件**：
    - 若根目录尚未存在 `company.config.json`，复制 `company.config.example.json` 为 `company.config.json`（已被 `.gitignore` 忽略，绝不污染开源仓）。
    - 向用户询问 2 个问题即可完成定制：①「你的一人公司/个人项目大概分哪几个板块（比如商业、内容、产品、知识库）？」②「你主力使用哪几个 AI 客户端（Antigravity / Codex / DeepSeek Harness / WorkBuddy / 豆包）？」
    - 根据回答更新 `company.config.json` 中的 `brand`、`departments` 与 `monitoredSites`。
-3. **自动生成多宿主配置**：
+4. **自动生成多宿主配置**：
    - 运行 `node scripts/setup.mjs --host <用户选的宿主或 all> --dry-run` 预览配置片段；
    - 经用户确认后，按对应 `adapters/<host>/README.md` 指引写入或运行 `--apply` 自动合并（豆包电脑版输出可视化填写字段与中文 Skill 引导词）。
-4. **启动本地看板**：
+5. **启动本地看板**：
    - 后台或独立窗口启动 `npm start`（Windows 可双击 `scripts/launch-app.bat`，macOS 可双击 `scripts/launch-app.command`），并用 `curl http://127.0.0.1:18765/api/health` 验通 `ok: true`。
-5. **切换演示/纯净模式**：
+6. **切换演示/纯净模式**：
    - 默认首次启动自动灌入开箱演示数据，让用户立刻看到神经拓扑与液态玻璃效果；
    - 若用户要清空演示数据从零记录真实业务，确认后运行 `node src/cli.mjs reset --clean`。
 

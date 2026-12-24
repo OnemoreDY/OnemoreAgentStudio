@@ -78,10 +78,18 @@ npm start
 - **Windows**：直接双击 [`scripts/launch-app.bat`](./scripts/launch-app.bat)（或运行 `powershell -File scripts/launch-app.ps1 -CreateShortcut` 生成桌面快捷方式）。
 - **macOS**：直接双击 [`scripts/launch-app.command`](./scripts/launch-app.command)。
 
-### 方式三：交给你的 AI 自己装（最推荐）
+### 方式三：交给你的 AI 自己装（最推荐，无需手动克隆）
 
-把本仓库中的 [`skills/onemore-agent-studio/SKILL.md`](./skills/onemore-agent-studio/SKILL.md) 发给 Antigravity / Codex / DeepSeek Harness / WorkBuddy，说一句：
-> `请按这个 Skill 帮我配置 OnemoreAgentStudio，按我的一人公司业务改好部门并接通 MCP。`
+直接把下面这段自带仓库地址的引导词发给具备本地终端能力的 AI 客户端（Antigravity / Codex / DeepSeek Harness / WorkBuddy），它会自动拉取仓库、读取 [`skills/onemore-agent-studio/SKILL.md`](./skills/onemore-agent-studio/SKILL.md) 并带你配好部门与 MCP：
+
+```text
+请帮我在本机安装并配置开源项目 OnemoreAgentStudio（仓库地址：https://github.com/OnemoreDY/OnemoreAgentStudio.git）：
+1. 若当前目录尚未克隆该仓库，先问我想放到哪个文件夹再帮我 git clone；
+2. 读取仓库里的 skills/onemore-agent-studio/SKILL.md 并按其中步骤执行；
+3. 问清楚我的业务板块，替我生成 company.config.json、配好当前 AI 客户端的 MCP 连接，并启动本地中控台（http://127.0.0.1:18765）。
+```
+
+> 提示：豆包电脑版等无本地终端执行权限的客户端，可先用「方式一」启动本地服务，再按 [adapters/doubao/README.md](./adapters/doubao/README.md) 接入连接器。
 
 ---
 

@@ -37,7 +37,19 @@
 git clone https://github.com/OnemoreDY/OnemoreAgentStudio.git
 cd OnemoreAgentStudio
 npm start
+# Zero npm install, preloaded with sanitized demo data
 # Open http://127.0.0.1:18765
+```
+
+### Let Your AI Install It (Recommended)
+
+Paste this self-contained prompt directly into any AI client with local terminal access (Antigravity / Codex / DeepSeek Harness / WorkBuddy) — no manual clone required:
+
+```text
+Please install and configure OnemoreAgentStudio (repo: https://github.com/OnemoreDY/OnemoreAgentStudio.git) on my machine:
+1. If the repository is not cloned in the current folder yet, ask me which directory to use and run git clone;
+2. Read skills/onemore-agent-studio/SKILL.md inside the repo and follow its setup wizard;
+3. Ask about my business departments, generate a local company.config.json, configure MCP for this client, and start the control center on http://127.0.0.1:18765.
 ```
 
 Configure any of the 5 hosts automatically:
